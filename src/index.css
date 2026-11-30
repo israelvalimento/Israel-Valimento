@@ -380,6 +380,9 @@ img, video { display: block; max-width: 100%; height: auto; }
   .work-preview { align-self: start; }
 }
 @media (max-width: 59.999rem) {
+  .work-section { position: relative; inset-block-start: auto; height: auto; min-height: max(var(--work-min-height), var(--hero-min-height)); }
+  .work-section__inner { height: auto; max-height: none; overflow: visible; overscroll-behavior-y: auto; }
+  .work-section__heading, .work-collection, .work-preview, .work-details { animation: none !important; }
   .work-collection { position: relative; }
   .work-collection { grid-template-rows: auto auto auto; }
   .work-collection__heading { display: none; }
