@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import ThroneBg from "./assets/imgs/ThroneBg.jpg";
 import MeSitting from "./assets/imgs/MeSitting.png";
 import Me from "./assets/imgs/Me.svg";
-import ModalTemplate from "./assets/template/modal.svg";
+import ModalTemplate from "./assets/template/Modal.svg";
 import GhostAnimatedSvg from "./assets/template/GhostAnimated.svg?raw";
 import ResumePdf from "./assets/download/VALIMENTO_ISRAEL.pdf";
 import BlueCoralPreview from "./assets/projects/BlueCoral.png";
