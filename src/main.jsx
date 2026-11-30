@@ -18,7 +18,7 @@ import {
 } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import ThroneBg from "./assets/imgs/ThroneBg.jpg";
-import MeSitting from "./assets/imgs/MeSitting.png";
+import MeSitting from "./assets/imgs/MeSitting-optimized.png";
 import Me from "./assets/imgs/Me.svg";
 import ModalTemplate from "./assets/template/Modal.svg";
 import GhostAnimatedSvg from "./assets/template/GhostAnimated.svg?raw";
@@ -399,6 +399,8 @@ function mountSnow(canvas) {
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
   const [isEntering, setIsEntering] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+  const [introProgress, setIntroProgress] = useState(0);
   const [aboutVisible, setAboutVisible] = useState(false);
   const [workVisible, setWorkVisible] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(projects[0].id);
@@ -413,6 +415,21 @@ function App() {
   const workSectionRef = useRef(null);
   const resumeModalRef = useRef(null);
   const descriptionRef = useRef(null);
+  useEffect(() => {
+    let cancelled = false;
+    const introImages = [...document.querySelectorAll(".intro-screen img")];
+    let decoded = 0;
+    Promise.all(introImages.map((image) => image.decode().catch(() => {}).then(() => {
+      decoded += 1;
+      if (!cancelled) setIntroProgress(Math.round((decoded / introImages.length) * 100));
+    }))).then(() => {
+      if (!cancelled) {
+        setIntroProgress(100);
+        setIntroReady(true);
+      }
+    });
+    return () => { cancelled = true; };
+  }, []);
   useEffect(() => {
     if (hasEntered) return;
     const root = document.documentElement;
@@ -501,7 +518,10 @@ function App() {
         <section
           class={`intro-screen${isEntering ? " intro-screen--entering" : ""}`}
           aria-label="Portfolio title screen"
-          onClick={() => setIsEntering(true)}
+          aria-busy={!introReady}
+          onClick={() => {
+            if (introReady) setIsEntering(true);
+          }}
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget) setHasEntered(true);
           }}
@@ -511,6 +531,8 @@ function App() {
             src={ThroneBg}
             alt=""
             aria-hidden="true"
+            decoding="async"
+            fetchpriority="high"
           />
           <div class="game-menu__veil" aria-hidden="true" />
           <img
@@ -518,6 +540,8 @@ function App() {
             src={MeSitting}
             alt=""
             aria-hidden="true"
+            decoding="async"
+            fetchpriority="high"
           />
           <div class="intro-screen__title">
             <p>SOFTWARE DEVELOPER</p>
@@ -526,8 +550,29 @@ function App() {
             </h1>
           </div>
           <div class="intro-screen__enter">
-            Click anywhere to enter portfolio
-            <span>CLICK TO CONTINUE</span>
+            {introReady ? (
+              <>
+                Click anywhere to enter portfolio
+                <span>CLICK TO CONTINUE</span>
+              </>
+            ) : (
+              <div class="intro-screen__loading" role="status" aria-live="polite">
+                <div class="intro-screen__loading-label">
+                  <span>LOADING PORTFOLIO</span>
+                  <span>{introProgress}%</span>
+                </div>
+                <div
+                  class="intro-screen__progress"
+                  role="progressbar"
+                  aria-label="Loading portfolio images"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow={introProgress}
+                >
+                  <span style={{ width: `${introProgress}%` }} />
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}
