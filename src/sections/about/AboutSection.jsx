@@ -59,17 +59,24 @@ export default function AboutSection({ aboutPanelRef, aboutVisible }) {
                     </article>
                     <article class="skill-group">
                       <h4>
-                        <Database aria-hidden="true" /> Back end
+                        <CodeXml aria-hidden="true" /> Back end
+                      </h4>
+                      <ul>
+                        <li>Springboot</li>
+                        <li>Java</li>
+                        <li>Node.js</li>
+                      </ul>
+                    </article>
+                    <article class="skill-group">
+                      <h4>
+                        <Database aria-hidden="true" /> Database
                       </h4>
                       <ul>
                         <li>Firebase Auth</li>
                         <li>Firestore</li>
                         <li>MySQL</li>
                         <li>PostgreSQL</li>
-                        <li>Springboot</li>
                         <li>Supabase</li>
-                        <li>Java</li>
-                        <li>Node.js</li>
                       </ul>
                     </article>
                     <article class="skill-group">
