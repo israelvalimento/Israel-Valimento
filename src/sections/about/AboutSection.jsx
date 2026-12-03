@@ -1,4 +1,4 @@
-import { Bot, CodeXml, Database, Palette } from "lucide-preact";
+import { Bot, CodeXml, Database, Palette, Wrench } from "lucide-preact";
 import { Me } from "../../assets/index.js";
 
 export default function AboutSection({ aboutPanelRef, aboutVisible }) {
@@ -65,6 +65,7 @@ export default function AboutSection({ aboutPanelRef, aboutVisible }) {
                   <li>Springboot</li>
                   <li>Java</li>
                   <li>Node.js</li>
+                  <li>PHP</li>
                 </ul>
               </article>
               <article class="skill-group">
@@ -95,6 +96,18 @@ export default function AboutSection({ aboutPanelRef, aboutVisible }) {
                   <li>Codex</li>
                   <li>Claude</li>
                   <li>Cursor</li>
+                </ul>
+              </article>
+              <article class="skill-group">
+                <h4>
+                  <Wrench aria-hidden="true" /> Tools
+                </h4>
+                <ul>
+                  <li>GitHub</li>
+                  <li>VS Code</li>
+                  <li>Vercel</li>
+                  <li>Docker</li>
+                  <li>XAMPP</li>
                 </ul>
               </article>
             </div>
