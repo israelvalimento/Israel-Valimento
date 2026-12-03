@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Filter, LockKeyhole, RotateCw, X } from "lucide-preact";
+import Picture from "../../components/Picture.jsx";
 
 export default function WorkSection({ workSectionRef, workVisible, collectionOpen, setCollectionOpen, displayedProjects, selectedProjectId, setSelectedProjectId, filterOpen, setFilterOpen, activeType, chooseProjectType, projectTypes, selectedProject, descriptionRef, descriptionExpanded, setDescriptionExpanded, projects }) {
   return (
@@ -45,12 +46,13 @@ export default function WorkSection({ workSectionRef, workVisible, collectionOpe
                         }}
                         key={project.id}
                       >
-                        <img
-                          class="work-collection__thumbnail"
+                        <Picture
+                          className="work-collection__thumbnail"
                           src={project.icon}
                           alt=""
                           aria-hidden="true"
-                          loading="lazy"
+                          width={208}
+                          height={208}
                         />
                       </button>
                     ))}
@@ -134,10 +136,12 @@ export default function WorkSection({ workSectionRef, workVisible, collectionOpe
                     </div>
                     <div class="work-preview__screen">
                       {selectedProject.previewImage ? (
-                        <img
-                          class="work-preview__media"
+                        <Picture
+                          className="work-preview__media"
                           src={selectedProject.previewImage}
                           alt={`${selectedProject.name} website preview`}
+                          width={672}
+                          height={420}
                         />
                       ) : selectedProject.previewUrl ? (
                         <iframe

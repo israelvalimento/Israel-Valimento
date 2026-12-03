@@ -1,5 +1,6 @@
 import { Bot, CodeXml, Database, Palette, Wrench } from "lucide-preact";
 import { Me } from "../../assets/index.js";
+import Picture from "../../components/Picture.jsx";
 
 export default function AboutSection({ aboutPanelRef, aboutVisible }) {
   return (
@@ -19,7 +20,7 @@ export default function AboutSection({ aboutPanelRef, aboutVisible }) {
         </header>
         <div class="about-panel__layout">
           <figure class="about-panel__portrait">
-            <img src={Me} alt="Illustrated portrait of Israel" />
+            <Picture src={Me} alt="Illustrated portrait of Israel" width={401} height={642} />
             <figcaption>
               <span>ISRAEL</span>
               <span>SOFTWARE DEVELOPER</span>

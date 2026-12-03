@@ -2,6 +2,7 @@ import { useEffect, useRef } from "preact/hooks";
 import { ArrowUpRight, Check, X } from "lucide-preact";
 import ModalTemplate from "../../assets/template/Modal.svg";
 import ResumePdf from "../../assets/download/VALIMENTO_ISRAEL.pdf";
+import Picture from "../Picture.jsx";
 
 const contactEmail = "icvalimento@gmail.com";
 
@@ -42,11 +43,13 @@ export default function ResumeModal({ open, onClose }) {
         if (event.target === dialogRef.current) onClose();
       }}
     >
-      <img
-        class="resume-modal__template"
+      <Picture
+        className="resume-modal__template"
         src={ModalTemplate}
         alt=""
         aria-hidden="true"
+        width={3419}
+        height={2008}
       />
       <div class="resume-modal__content">
         <header class="resume-modal__heading">

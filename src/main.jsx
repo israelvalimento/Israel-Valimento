@@ -1,6 +1,7 @@
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { MeSitting, ThroneBg } from "./assets/imgs/index.js";
+import Picture from "./components/Picture.jsx";
 import usePageScrollLock from "./hooks/usePageScrollLock.js";
 import usePortfolioLoader from "./hooks/usePortfolioLoader.js";
 import "./index.css";
@@ -35,22 +36,23 @@ function App() {
             setHasEntered(true);
           }}
         >
-          <img
-            class="game-menu__backdrop"
+          <Picture
+            className="game-menu__backdrop"
             src={ThroneBg}
             alt=""
             aria-hidden="true"
-            decoding="async"
-            fetchpriority="high"
+            width={2576}
+            height={1390}
           />
           <div class="game-menu__veil" aria-hidden="true" />
-          <img
-            class="game-menu__portrait"
+          <Picture
+            className="game-menu__portrait"
             src={MeSitting}
             alt=""
             aria-hidden="true"
-            decoding="async"
-            fetchpriority="high"
+            width={1800}
+            height={1800}
+            priority
           />
           <div class="intro-screen__title">
             <p>SOFTWARE DEVELOPER</p>

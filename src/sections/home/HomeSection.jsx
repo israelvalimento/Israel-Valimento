@@ -1,21 +1,13 @@
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-preact";
 import { MeSitting, ThroneBg } from "../../assets/index.js";
+import Picture from "../../components/Picture.jsx";
 
 export default function HomeSection({}) {
   return (
     <section class="game-menu" id="home" aria-label="Portfolio home">
-            <img
-              class="game-menu__backdrop"
-              src={ThroneBg}
-              alt=""
-              aria-hidden="true"
-            />
+            <Picture className="game-menu__backdrop" src={ThroneBg} alt="" aria-hidden="true" width={2576} height={1390} />
             <div class="game-menu__veil" aria-hidden="true" />
-            <img
-              class="game-menu__portrait"
-              src={MeSitting}
-              alt="Israel seated in an illustrated throne"
-            />
+            <Picture className="game-menu__portrait" src={MeSitting} alt="Israel seated in an illustrated throne" width={1800} height={1800} priority />
             <header class="masthead">
               <a
                 class="masthead__brand"
