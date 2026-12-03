@@ -1,10 +1,8 @@
 import { useRef, useState } from "preact/hooks";
-import Snowfall from "react-snowfall";
 import { Me } from "./assets/index.js";
 import { ResumeModal } from "./components/index.js";
 import { projects, projectTypes } from "./data/projects.js";
 import {
-  useGhostField,
   useIntersectionReveal,
   useProjectDescription,
 } from "./hooks/index.js";
@@ -52,7 +50,6 @@ export default function Portfolio() {
   const [activeType, setActiveType] = useState("All projects");
   const [filterOpen, setFilterOpen] = useState(false);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
-  const ghostFieldRef = useRef(null);
   const aboutPanelRef = useRef(null);
   const workSectionRef = useRef(null);
   const descriptionRef = useRef(null);
@@ -62,7 +59,6 @@ export default function Portfolio() {
     descriptionRef,
     selectedProjectId,
   );
-  useGhostField(ghostFieldRef);
 
   const selectedProject = projects.find(
     (project) => project.id === selectedProjectId,
@@ -116,23 +112,6 @@ export default function Portfolio() {
         />
       </main>
       <SiteFooter />
-      <div class="ghost-field" ref={ghostFieldRef} aria-hidden="true" />
-      <Snowfall
-        color="#f3eee3"
-        snowflakeCount={110}
-        radius={[1, 3]}
-        speed={[0.25, 0.7]}
-        wind={[-0.1, 0.1]}
-        opacity={[0.58, 0.58]}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: "var(--layer-snow)",
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
-        }}
-      />
     </div>
   );
 }
