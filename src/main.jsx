@@ -1,5 +1,5 @@
 import { render } from "preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { MeSitting, ThroneBg } from "./assets/imgs/index.js";
 import usePageScrollLock from "./hooks/usePageScrollLock.js";
 import usePortfolioLoader from "./hooks/usePortfolioLoader.js";
@@ -19,14 +19,9 @@ function App() {
   } = usePortfolioLoader();
   usePageScrollLock(!hasEntered);
 
-  function enterPortfolio() {
-    if (portfolioError) {
-      retryPortfolioLoad();
-      return;
-    }
-    if (!portfolioReady || isEntering) return;
-    setIsEntering(true);
-  }
+  useEffect(() => {
+    if (portfolioReady && !isEntering) setIsEntering(true);
+  }, [portfolioReady, isEntering]);
 
   return (
     <>
@@ -35,7 +30,6 @@ function App() {
           class={`intro-screen${isEntering ? " intro-screen--entering" : ""}`}
           aria-label="Portfolio title screen"
           aria-busy={!portfolioReady}
-          onClick={enterPortfolio}
           onAnimationEnd={(event) => {
             if (event.target !== event.currentTarget) return;
             setHasEntered(true);
@@ -71,15 +65,15 @@ function App() {
                 progress={introReady ? portfolioProgress : introProgress}
               />
             ) : portfolioError ? (
-              <>
-                Could not load portfolio. Click to retry
-                <span>RETRY</span>
-              </>
+              <button
+                class="intro-screen__retry"
+                type="button"
+                onClick={retryPortfolioLoad}
+              >
+                Could not load portfolio. Try again
+              </button>
             ) : (
-              <>
-                Click anywhere to enter portfolio
-                <span>CLICK TO CONTINUE</span>
-              </>
+              <LoadingProgress label="ENTERING PORTFOLIO" progress={100} />
             )}
           </div>
         </section>
